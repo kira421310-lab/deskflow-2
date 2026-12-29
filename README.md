@@ -113,3 +113,4 @@ npm run build
 - **Multi-tenant security:** Every client query runs with the authenticated user's Supabase JWT under RLS. Service-role access (`src/lib/supabase/admin.ts`) is restricted to Stripe webhooks, cron runs, magic-link minting, and post-RLS signed URL generation.
 - **Stripe Connect:** Agencies ready to collect funds directly into their own bank account can store their connected account ID in `workspaces.stripe_connect_account_id`; Checkout sessions automatically route via `transfer_data.destination`.
 - **Custom Subdomains:** Middleware extracts `x-deskflow-subdomain` for wildcard domains (`*.deskflow.app`). Point a wildcard DNS record at your Vercel deployment to activate white-label subdomains.
+"# deskflow-2" 
