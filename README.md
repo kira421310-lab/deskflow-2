@@ -73,6 +73,7 @@ Fill in:
    - **Email** (enabled by default; used for agency Email/Password and client Magic Links)
    - **GitHub OAuth** (add your GitHub OAuth App credentials and callback URL)
    - Under **Authentication → URL Configuration**, add `http://localhost:3000/auth/callback` to Redirect URLs.
+   - For production, add `https://YOUR_DEPLOYED_DOMAIN/auth/callback` as a Redirect URL and set `APP_URL=https://YOUR_DEPLOYED_DOMAIN` as a server-only environment variable in the deployment environment.
 4. *(Optional)* Sign up once in the app, copy your `auth.users.id`, paste it into `supabase/seed.sql`, and run it in the SQL Editor for sample data.
 
 ### 4. Start the Local Dev Server

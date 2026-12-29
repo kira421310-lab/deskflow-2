@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { getAppUrl } from "@/lib/utils";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -9,6 +8,7 @@ export async function GET(request: Request) {
 
   // Ensure redirect stays internal (prevent open redirect)
   const safeNext = next.startsWith("/") ? next : "/admin";
+  const appUrl = new URL(request.url).origin;
 
   if (code) {
     const supabase = await createClient();
@@ -40,15 +40,15 @@ export async function GET(request: Request) {
               .limit(1)
               .maybeSingle();
             if (project) {
-              return NextResponse.redirect(`${getAppUrl()}/portal/${project.id}`);
+              return NextResponse.redirect(`${appUrl}/portal/${project.id}`);
             }
           }
         }
       }
 
-      return NextResponse.redirect(`${getAppUrl()}${safeNext}`);
+      return NextResponse.redirect(`${appUrl}${safeNext}`);
     }
   }
 
-  return NextResponse.redirect(`${getAppUrl()}/login?error=auth_callback_failed`);
+  return NextResponse.redirect(`${appUrl}/login?error=auth_callback_failed`);
 }
